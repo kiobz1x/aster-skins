@@ -3,95 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aster Skins • Galeria da Comunidade</title>
+  <title>aster // skins</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --accent: #8b5cf6;
-      --accent-bright: #a78bfa;
-      --accent-soft: #c4b5fd;
-      --accent-text: #ede9fe;
-      --accent-deep: #5b21b6;
-      --accent-mid: #7c3aed;
-      --accent-rgb: 139, 92, 246;
-      --accent-soft-rgb: 167, 139, 250;
-      --bg-glow: #1d1236;
-      --bg-mid: #0b0914;
-      --bg-deep: #07060d;
-      --surface: rgba(22, 17, 36, 0.78);
+      --bg: #0c0b10;
+      --paper: #14121b;
+      --paper-2: #1b1825;
+      --ink: #f3effa;
+      --muted: #9a93ad;
+      --line: #2d2740;
+      --line-hi: #8b5cf6;
+      --accent: #a78bfa;
+      --accent-hard: #7c3aed;
+      --shadow: #050408;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at 18% 8%, var(--bg-glow) 0%, var(--bg-mid) 52%, var(--bg-deep) 100%);
-      color: #f4f4f5;
-      line-height: 1.5;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(167, 139, 250, 0.09) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      line-height: 1.45;
     }
 
     a { color: inherit; text-decoration: none; }
+    code, .mono { font-family: 'JetBrains Mono', monospace; }
 
-    .container {
-      max-width: 1120px;
+    .wrap {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0 22px;
+      padding: 28px 20px 56px;
     }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(11, 9, 20, 0.82);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(var(--accent-soft-rgb), 0.16);
-    }
-    .nav-inner {
+    /* Topo estilo vitrine indie (direto ao ponto, sem hero gigante de SaaS) */
+    .topbar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      height: 64px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--line);
     }
-    .brand {
+
+    .id-block {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 14px;
     }
-    .brand-dot {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+    .id-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 6px;
+      border: 2px solid var(--ink);
+      background: #1f1733;
+      box-shadow: 3px 3px 0 var(--accent-hard);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .id-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .id-title h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .id-title h1 span {
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+    .id-title p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .top-links {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      color: #fff;
-      box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.45);
-    }
-    .brand-text strong {
-      display: block;
-      font-size: 14px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-text);
-    }
-    .brand-text span {
-      font-size: 11.5px;
-      color: #a1a1aa;
-    }
-    .nav-actions {
-      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 10px;
     }
@@ -100,469 +102,504 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 9px 15px;
-      border-radius: 9px;
+      gap: 6px;
+      padding: 8px 14px;
       font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid rgba(var(--accent-soft-rgb), 0.35);
-      background: linear-gradient(135deg, var(--accent-mid), var(--accent-deep));
-      color: var(--accent-text);
-      transition: all 0.18s ease;
-    }
-    .btn:hover { filter: brightness(1.14); transform: translateY(-1px); }
-    .btn-ghost {
-      background: rgba(var(--accent-rgb), 0.13);
-      color: var(--accent-soft);
-      border: 1px solid rgba(var(--accent-rgb), 0.28);
-    }
-    .btn-sm { padding: 7px 12px; font-size: 12px; }
-
-    .hero {
-      padding: 46px 0 28px;
-      text-align: center;
-    }
-    .hero-pill {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(var(--accent-rgb), 0.18);
-      border: 1px solid rgba(var(--accent-soft-rgb), 0.3);
-      color: var(--accent-soft);
-      margin-bottom: 14px;
-    }
-    .hero h1 {
-      font-size: clamp(26px, 4vw, 40px);
-      font-weight: 800;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 2px solid var(--ink);
+      background: var(--accent-hard);
       color: #fff;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
+      box-shadow: 3px 3px 0 var(--shadow);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
     }
-    .hero p {
-      max-width: 600px;
-      margin: 0 auto 24px;
-      color: #a1a1aa;
-      font-size: 14.5px;
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--shadow);
+      background: #8b5cf6;
+    }
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--shadow);
+    }
+    .btn-flat {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .btn-flat:hover {
+      background: var(--paper-2);
+      border-color: var(--accent);
+    }
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
     }
 
-    .toolbar {
+    /* Barra de busca e filtros compacta */
+    .controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 24px;
-      padding: 14px 16px;
-      background: var(--surface);
-      border: 1px solid rgba(var(--accent-soft-rgb), 0.18);
-      border-radius: 14px;
+      margin-bottom: 22px;
     }
-    .search-input {
+    .search {
       flex: 1;
       min-width: 220px;
-      background: rgba(11, 9, 20, 0.8);
-      border: 1px solid rgba(var(--accent-rgb), 0.3);
-      border-radius: 9px;
-      color: #f4f4f5;
-      padding: 9px 13px;
-      font-size: 13.5px;
+      max-width: 380px;
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 4px;
+      color: var(--ink);
+      padding: 8px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
       outline: none;
     }
-    .search-input:focus {
-      border-color: var(--accent-bright);
-      box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.22);
-    }
-    .filters {
+    .search:focus { border-color: var(--accent); }
+    .search::placeholder { color: #67607b; }
+
+    .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
-    .filter-chip {
-      background: rgba(var(--accent-rgb), 0.1);
-      border: 1px solid rgba(var(--accent-soft-rgb), 0.2);
-      color: #d4d4d8;
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 12px;
+    .tab {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 4px;
+      color: var(--muted);
+      padding: 6px 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: border-color 0.12s, color 0.12s, background 0.12s;
     }
-    .filter-chip:hover { border-color: var(--accent-soft); color: #fff; }
-    .filter-chip.active {
-      background: rgba(var(--accent-rgb), 0.32);
-      border-color: var(--accent-bright);
-      color: var(--accent-text);
+    .tab:hover { color: var(--ink); border-color: #4c4268; }
+    .tab.active {
+      background: var(--ink);
+      color: #0c0b10;
+      border-color: var(--ink);
     }
 
+    .count-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Grid de fichas de skin */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
       gap: 18px;
-      margin-bottom: 42px;
+      margin-bottom: 36px;
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid rgba(var(--accent-soft-rgb), 0.18);
-      border-radius: 16px;
-      overflow: hidden;
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 6px;
+      box-shadow: 4px 4px 0 var(--shadow);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+      transition: transform 0.12s ease, border-color 0.12s ease;
     }
     .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(var(--accent-soft-rgb), 0.45);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      transform: translate(-2px, -2px);
+      border-color: var(--accent);
+      box-shadow: 6px 6px 0 var(--shadow);
     }
-    .card-preview {
+
+    /* Fundo xadrez escuro estilo editor de sprite */
+    .stage {
       position: relative;
-      height: 250px;
-      background: radial-gradient(circle at 50% 35%, rgba(var(--accent-rgb), 0.2), rgba(7, 6, 13, 0.85) 75%);
+      height: 240px;
+      background-color: #100e17;
+      background-image:
+        linear-gradient(45deg, #171422 25%, transparent 25%),
+        linear-gradient(-45deg, #171422 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #171422 75%),
+        linear-gradient(-45deg, transparent 75%, #171422 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+      border-bottom: 2px solid var(--line);
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
       cursor: pointer;
-      border-bottom: 1px solid rgba(var(--accent-soft-rgb), 0.12);
     }
-    .card-preview img {
-      max-height: 222px;
+    .stage img {
+      max-height: 214px;
       max-width: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
-      transition: transform 0.22s ease;
+      image-rendering: auto;
+      transition: transform 0.16s ease;
     }
-    .card:hover .card-preview img { transform: scale(1.04); }
-    .card-badge {
+    .card:hover .stage img { transform: translateY(-3px); }
+
+    .stamp {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 9px;
+      left: 9px;
+      background: #0c0b10;
+      border: 1px solid var(--line);
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(11, 9, 20, 0.82);
-      border: 1px solid rgba(var(--accent-soft-rgb), 0.35);
-      color: var(--accent-soft);
+      color: var(--accent);
     }
 
-    .card-body {
-      padding: 15px 16px 16px;
+    .info {
+      padding: 13px 14px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       flex: 1;
     }
-    .card-title-row {
+    .info-head {
       display: flex;
-      align-items: baseline;
       justify-content: space-between;
+      align-items: baseline;
       gap: 8px;
     }
-    .card-title {
+    .info-head h2 {
       font-size: 16px;
       font-weight: 700;
-      color: #f5f3ff;
+      color: var(--ink);
     }
-    .card-author {
-      font-size: 11.5px;
-      color: #a1a1aa;
+    .author {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
     }
-    .card-desc {
+    .desc {
       font-size: 12.5px;
-      color: #d4d4d8;
+      color: #c8c2d8;
       flex: 1;
     }
-    .tags {
+    .tag-row {
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
     }
     .tag {
+      font-family: 'JetBrains Mono', monospace;
       font-size: 10.5px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(var(--accent-rgb), 0.14);
-      color: var(--accent-soft);
+      color: var(--muted);
+      background: #0e0c14;
+      border: 1px solid var(--line);
+      padding: 1px 6px;
+      border-radius: 3px;
     }
-    .card-actions {
+    .card-foot {
       display: flex;
       gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(var(--accent-soft-rgb), 0.12);
+      margin-top: 4px;
     }
-    .card-actions .btn { flex: 1; }
+    .card-foot .btn { flex: 1; }
 
-    .guide {
-      background: var(--surface);
-      border: 1px solid rgba(var(--accent-soft-rgb), 0.18);
-      border-radius: 16px;
-      padding: 22px 24px;
-      margin-bottom: 42px;
+    /* Como instalar discreto e recolhível */
+    details.howto {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
     }
-    .guide h2 {
-      font-size: 17px;
-      color: var(--accent-text);
-      margin-bottom: 10px;
+    details.howto summary {
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      list-style: none;
     }
-    .guide ol {
-      padding-left: 20px;
-      color: #d4d4d8;
-      font-size: 13.5px;
+    details.howto summary::-webkit-details-marker { display: none; }
+    details.howto ol {
+      margin-top: 12px;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #d4cfe3;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
-    .guide code {
-      background: rgba(11, 9, 20, 0.85);
-      border: 1px solid rgba(var(--accent-rgb), 0.28);
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-size: 12px;
-      color: var(--accent-soft);
+    details.howto code {
+      background: #0c0b10;
+      border: 1px solid var(--line);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 11.5px;
+      color: var(--accent);
     }
 
     footer {
-      border-top: 1px solid rgba(var(--accent-soft-rgb), 0.14);
-      padding: 22px 0 34px;
-      text-align: center;
-      font-size: 12.5px;
-      color: #71717a;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 2px solid var(--line);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
     }
-    footer a { color: var(--accent-soft); }
+    footer a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
-    /* Modal de prévia */
-    .modal-backdrop {
+    .empty {
+      grid-column: 1 / -1;
+      background: var(--paper);
+      border: 2px dashed var(--line);
+      border-radius: 6px;
+      padding: 36px 20px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Modal de poses */
+    .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 4, 10, 0.78);
-      backdrop-filter: blur(8px);
+      background: rgba(6, 5, 10, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
       z-index: 50;
     }
-    .modal-backdrop.open { display: flex; }
+    .backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 680px;
-      background: #120e1f;
-      border: 1px solid rgba(var(--accent-soft-rgb), 0.34);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      max-width: 660px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 6px 6px 0 var(--accent-hard);
+      padding: 18px;
     }
-    .modal-head {
+    .modal-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
       margin-bottom: 14px;
+      border-bottom: 2px solid var(--line);
     }
-    .modal-gallery {
+    .modal-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .modal-thumb {
-      background: rgba(7, 6, 13, 0.78);
-      border: 1px solid rgba(var(--accent-soft-rgb), 0.18);
-      border-radius: 10px;
-      padding: 10px;
-      height: 170px;
+    .modal-cell {
+      height: 168px;
+      background-color: #100e17;
+      background-image:
+        linear-gradient(45deg, #171422 25%, transparent 25%),
+        linear-gradient(-45deg, #171422 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #171422 75%),
+        linear-gradient(-45deg, transparent 75%, #171422 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+      border: 2px solid var(--line);
+      border-radius: 4px;
+      padding: 8px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
     }
-    .modal-thumb img {
+    .modal-cell img {
       max-height: 148px;
       max-width: 100%;
       object-fit: contain;
     }
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 20px;
-      color: #a1a1aa;
-      border: 1px dashed rgba(var(--accent-rgb), 0.3);
-      border-radius: 14px;
+    .modal-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav-inner">
-      <div class="brand">
-        <div class="brand-dot">A</div>
-        <div class="brand-text">
-          <strong>Aster Skins</strong>
-          <span>Galeria oficial e da comunidade</span>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="id-block">
+        <div class="id-avatar">
+          <img src="aster_avatar.png" alt="Aster" />
+        </div>
+        <div class="id-title">
+          <h1>aster <span>// skins</span></h1>
+          <p>repositório de skins prontas em 720px para a Aster Companion</p>
         </div>
       </div>
-      <div class="nav-actions">
-        <a class="btn btn-ghost btn-sm" href="https://github.com/kiobz1x/aster-companion/releases" target="_blank" rel="noopener">Baixar Aster</a>
-        <a class="btn btn-sm" href="https://github.com/kiobz1x/aster-skins/issues/new?template=nova-skin.md&title=%5BNova+Skin%5D+" target="_blank" rel="noopener">Enviar Skin</a>
+      <div class="top-links">
+        <a class="btn btn-flat btn-sm" href="https://github.com/kiobz1x/aster-companion/releases" target="_blank" rel="noopener">baixar aster</a>
+        <a class="btn btn-sm" href="https://github.com/kiobz1x/aster-skins/issues/new?template=nova-skin.md&title=%5BNova+Skin%5D+" target="_blank" rel="noopener">+ enviar skin</a>
+      </div>
+    </header>
+
+    <div class="controls">
+      <input id="search" class="search" type="text" placeholder="filtrar por nome, autor, tag..." />
+      <div class="tabs">
+        <button class="tab active" data-tag="all" type="button">todas</button>
+        <button class="tab" data-tag="oficial" type="button">oficiais</button>
+        <button class="tab" data-tag="walk" type="button">com walk</button>
+        <button class="tab" data-tag="comunidade" type="button">comunidade</button>
       </div>
     </div>
-  </header>
 
-  <main class="container">
-    <section class="hero">
-      <div class="hero-pill">Aster Companion • Skins</div>
-      <h1>Coletânea de Skins da Aster</h1>
-      <p>Baixe skins prontas em <code>720px</code> otimizadas para a Aster Companion ou envie a sua criação para compartilhar com a galera.</p>
-    </section>
+    <div class="count-bar">
+      <span id="count-label">carregando catálogo...</span>
+      <span>clique na imagem pra ver as poses</span>
+    </div>
 
-    <section class="toolbar">
-      <input id="search-input" class="search-input" type="text" placeholder="Buscar por nome, autor ou tag (ex: natal, walk, anime)..." />
-      <div id="filter-chips" class="filters">
-        <button class="filter-chip active" data-tag="all" type="button">Todas</button>
-        <button class="filter-chip" data-tag="oficial" type="button">Oficiais</button>
-        <button class="filter-chip" data-tag="walk" type="button">Com Walk</button>
-        <button class="filter-chip" data-tag="comunidade" type="button">Comunidade</button>
-      </div>
-    </section>
+    <section id="grid" class="grid"></section>
 
-    <section id="skins-grid" class="grid"></section>
-
-    <section class="guide">
-      <h2>Como instalar uma skin baixada na Aster</h2>
+    <details class="howto">
+      <summary>[+] como instalar uma skin baixada na Aster</summary>
       <ol>
-        <li>Clique em <strong>Baixar (.zip)</strong> na skin desejada e extraia a pasta.</li>
-        <li>Na Aster Companion, abra <strong>Configurações → Visual → Skins</strong> e clique em <strong>Abrir pasta skins</strong>.</li>
-        <li>Cole a pasta extraída lá dentro (ex.: <code>skins\natalina\</code>).</li>
-        <li>Volte nas Configurações, clique em <strong>Atualizar</strong> e depois em <strong>Usar Skin</strong>!</li>
+        <li>Clique em <strong>baixar .zip</strong> na skin e extraia a pasta.</li>
+        <li>Na Aster, abra <strong>Configurações → Visual → Skins</strong> e clique em <strong>Abrir pasta skins</strong>.</li>
+        <li>Jogue a pasta extraída lá dentro (ex.: <code>skins\natalina\</code>).</li>
+        <li>Clique em <strong>Atualizar</strong> e depois em <strong>Usar Skin</strong>.</li>
       </ol>
-    </section>
-  </main>
+    </details>
 
-  <footer>
-    <div class="container">
-      Feito para a <a href="https://github.com/kiobz1x/aster-companion" target="_blank" rel="noopener">Aster Companion</a> · Quer compartilhar sua skin? <a href="https://github.com/kiobz1x/aster-skins/issues/new?template=nova-skin.md&title=%5BNova+Skin%5D+" target="_blank" rel="noopener">Envie por aqui</a>.
-    </div>
-  </footer>
+    <footer>
+      <span>aster companion • galeria comunitária</span>
+      <span>
+        <a href="https://github.com/kiobz1x/aster-companion" target="_blank" rel="noopener">repo principal</a> ·
+        <a href="catalog.json" target="_blank" rel="noopener">catalog.json</a>
+      </span>
+    </footer>
+  </div>
 
-  <div id="preview-modal" class="modal-backdrop">
+  <div id="modal" class="backdrop">
     <div class="modal">
-      <div class="modal-head">
+      <div class="modal-top">
         <div>
-          <strong id="modal-title" style="font-size:17px;color:#f5f3ff"></strong>
-          <div id="modal-meta" style="font-size:12px;color:#a1a1aa;margin-top:2px"></div>
+          <strong id="m-title" style="font-size:18px;display:block"></strong>
+          <span id="m-meta" class="mono" style="font-size:11.5px;color:var(--muted)"></span>
         </div>
-        <button id="modal-close" class="btn btn-ghost btn-sm" type="button">Fechar</button>
+        <button id="m-close" class="btn btn-flat btn-sm" type="button">fechar</button>
       </div>
-      <div id="modal-gallery" class="modal-gallery"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <span id="modal-desc" style="font-size:13px;color:#d4d4d8;flex:1"></span>
-        <a id="modal-download" class="btn" href="#" download>Baixar (.zip)</a>
+      <div id="m-grid" class="modal-grid"></div>
+      <div class="modal-foot">
+        <span id="m-desc" style="font-size:13px;color:#d4cfe3;flex:1"></span>
+        <a id="m-dl" class="btn btn-sm" href="#" download>baixar .zip</a>
       </div>
     </div>
   </div>
 
   <script>
-    const grid = document.getElementById('skins-grid');
-    const searchInput = document.getElementById('search-input');
-    const filterChips = document.querySelectorAll('.filter-chip');
-    const modal = document.getElementById('preview-modal');
-    const modalTitle = document.getElementById('modal-title');
-    const modalMeta = document.getElementById('modal-meta');
-    const modalGallery = document.getElementById('modal-gallery');
-    const modalDesc = document.getElementById('modal-desc');
-    const modalDownload = document.getElementById('modal-download');
-    document.getElementById('modal-close').addEventListener('click', () => modal.classList.remove('open'));
+    const grid = document.getElementById('grid');
+    const search = document.getElementById('search');
+    const countLabel = document.getElementById('count-label');
+    const tabs = document.querySelectorAll('.tab');
+    const modal = document.getElementById('modal');
+    const mTitle = document.getElementById('m-title');
+    const mMeta = document.getElementById('m-meta');
+    const mGrid = document.getElementById('m-grid');
+    const mDesc = document.getElementById('m-desc');
+    const mDl = document.getElementById('m-dl');
+
+    document.getElementById('m-close').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
 
-    let allSkins = [];
-    let activeTag = 'all';
+    let skins = [];
+    let currentTag = 'all';
 
-    function openPreview(skin) {
-      modalTitle.textContent = skin.name;
-      modalMeta.textContent = `por ${skin.author} • ${skin.sprites_count} sprites${skin.has_walk ? ' • Walk 8 frames' : ''} • ${skin.size_mb} MB`;
-      modalDesc.textContent = skin.description;
-      modalDownload.href = skin.download;
-      modalGallery.innerHTML = '';
-      const imgs = (skin.gallery && skin.gallery.length ? skin.gallery : [skin.preview]);
-      imgs.forEach((src) => {
-        const box = document.createElement('div');
-        box.className = 'modal-thumb';
-        box.innerHTML = `<img src="${src}" alt="${skin.name}" loading="lazy" />`;
-        modalGallery.appendChild(box);
+    function openModal(s) {
+      mTitle.textContent = s.name;
+      mMeta.textContent = `@${s.author} // ${s.sprites_count} sprites${s.has_walk ? ' // walk 8f' : ''} // ${s.size_mb} MB`;
+      mDesc.textContent = s.description;
+      mDl.href = s.download;
+      mGrid.innerHTML = '';
+      (s.gallery?.length ? s.gallery : [s.preview]).forEach((src) => {
+        const c = document.createElement('div');
+        c.className = 'modal-cell';
+        c.innerHTML = `<img src="${src}" alt="${s.name}" />`;
+        mGrid.appendChild(c);
       });
       modal.classList.add('open');
     }
 
-    function renderSkins() {
-      const q = searchInput.value.trim().toLowerCase();
-      const filtered = allSkins.filter((s) => {
-        const matchesTag = activeTag === 'all' || (s.tags || []).includes(activeTag);
-        if (!matchesTag) return false;
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const list = skins.filter((s) => {
+        if (currentTag !== 'all' && !(s.tags || []).includes(currentTag)) return false;
         if (!q) return true;
-        const hay = `${s.name} ${s.author} ${s.description} ${(s.tags || []).join(' ')}`.toLowerCase();
-        return hay.includes(q);
+        return `${s.name} ${s.author} ${s.description} ${(s.tags || []).join(' ')}`.toLowerCase().includes(q);
       });
 
+      countLabel.textContent = `${list.length} skin${list.length === 1 ? '' : 's'} encontrada${list.length === 1 ? '' : 's'}`;
       grid.innerHTML = '';
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="empty-state">Nenhuma skin encontrada para esse filtro. Que tal enviar a primeira?</div>';
+
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty">nada por aqui com esse filtro.</div>';
         return;
       }
 
-      filtered.forEach((skin) => {
-        const card = document.createElement('article');
-        card.className = 'card';
-        const tagsHtml = (skin.tags || []).map((t) => `<span class="tag">#${t}</span>`).join('');
-        card.innerHTML = `
-          <div class="card-preview">
-            <span class="card-badge">${skin.sprites_count} sprites • ${skin.size_mb} MB</span>
-            <img src="${skin.preview}" alt="${skin.name}" loading="lazy" />
+      list.forEach((s) => {
+        const el = document.createElement('article');
+        el.className = 'card';
+        const tags = (s.tags || []).map((t) => `<span class="tag">${t}</span>`).join('');
+        el.innerHTML = `
+          <div class="stage">
+            <span class="stamp">${s.sprites_count}f · ${s.size_mb}MB</span>
+            <img src="${s.preview}" alt="${s.name}" loading="lazy" />
           </div>
-          <div class="card-body">
-            <div class="card-title-row">
-              <div class="card-title">${skin.name}</div>
-              <div class="card-author">por ${skin.author}</div>
+          <div class="info">
+            <div class="info-head">
+              <h2>${s.name}</h2>
+              <span class="author">@${s.author}</span>
             </div>
-            <div class="card-desc">${skin.description}</div>
-            <div class="tags">${tagsHtml}</div>
-            <div class="card-actions">
-              <button class="btn btn-ghost btn-sm preview-btn" type="button">Ver poses</button>
-              <a class="btn btn-sm" href="${skin.download}" download>Baixar (.zip)</a>
+            <p class="desc">${s.description}</p>
+            <div class="tag-row">${tags}</div>
+            <div class="card-foot">
+              <button class="btn btn-flat btn-sm poses-btn" type="button">poses</button>
+              <a class="btn btn-sm" href="${s.download}" download>baixar .zip</a>
             </div>
           </div>
         `;
-        card.querySelector('.card-preview').addEventListener('click', () => openPreview(skin));
-        card.querySelector('.preview-btn').addEventListener('click', () => openPreview(skin));
-        grid.appendChild(card);
+        el.querySelector('.stage').addEventListener('click', () => openModal(s));
+        el.querySelector('.poses-btn').addEventListener('click', () => openModal(s));
+        grid.appendChild(el);
       });
     }
 
-    searchInput.addEventListener('input', renderSkins);
-    filterChips.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterChips.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeTag = btn.dataset.tag;
-        renderSkins();
+    search.addEventListener('input', render);
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        tabs.forEach((b) => b.classList.remove('active'));
+        t.classList.add('active');
+        currentTag = t.dataset.tag;
+        render();
       });
     });
 
     fetch('catalog.json?v=' + Date.now())
       .then((r) => r.json())
-      .then((data) => {
-        allSkins = data.skins || [];
-        renderSkins();
-      })
-      .catch(() => {
-        grid.innerHTML = '<div class="empty-state">Erro ao carregar o catálogo de skins.</div>';
-      });
+      .then((d) => { skins = d.skins || []; render(); })
+      .catch(() => { grid.innerHTML = '<div class="empty">erro ao ler catalog.json</div>'; });
   </script>
 </body>
 </html>
