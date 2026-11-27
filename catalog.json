@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "skins": [
+    {
+      "id": "natalina",
+      "name": "Aster Natalina",
+      "author": "Kio",
+      "description": "Visual completo de Natal com gorro, cachecol, todas as expressões e ciclo de caminhada em 8 frames.",
+      "tags": ["oficial", "natal", "completa", "walk"],
+      "sprites_count": 20,
+      "has_walk": true,
+      "size_mb": 4.8,
+      "preview": "skins/natalina/preview.png",
+      "gallery": [
+        "skins/natalina/preview.png",
+        "skins/natalina/smug.png",
+        "skins/natalina/sit.png",
+        "skins/natalina/music.png"
+      ],
+      "download": "skins/natalina/natalina.zip",
+      "added_at": "2026-11-27"
+    }
+  ]
+}

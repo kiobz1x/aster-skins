@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aster Skins • Galeria da Comunidade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #8b5cf6;
+      --accent-bright: #a78bfa;
+      --accent-soft: #c4b5fd;
+      --accent-text: #ede9fe;
+      --accent-deep: #5b21b6;
+      --accent-mid: #7c3aed;
+      --accent-rgb: 139, 92, 246;
+      --accent-soft-rgb: 167, 139, 250;
+      --bg-glow: #1d1236;
+      --bg-mid: #0b0914;
+      --bg-deep: #07060d;
+      --surface: rgba(22, 17, 36, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 18% 8%, var(--bg-glow) 0%, var(--bg-mid) 52%, var(--bg-deep) 100%);
+      color: #f4f4f5;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 9, 20, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(var(--accent-soft-rgb), 0.16);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.45);
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+    }
+    .brand-text span {
+      font-size: 11.5px;
+      color: #a1a1aa;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(var(--accent-soft-rgb), 0.35);
+      background: linear-gradient(135deg, var(--accent-mid), var(--accent-deep));
+      color: var(--accent-text);
+      transition: all 0.18s ease;
+    }
+    .btn:hover { filter: brightness(1.14); transform: translateY(-1px); }
+    .btn-ghost {
+      background: rgba(var(--accent-rgb), 0.13);
+      color: var(--accent-soft);
+      border: 1px solid rgba(var(--accent-rgb), 0.28);
+    }
+    .btn-sm { padding: 7px 12px; font-size: 12px; }
+
+    .hero {
+      padding: 46px 0 28px;
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.18);
+      border: 1px solid rgba(var(--accent-soft-rgb), 0.3);
+      color: var(--accent-soft);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 24px;
+      color: #a1a1aa;
+      font-size: 14.5px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid rgba(var(--accent-soft-rgb), 0.18);
+      border-radius: 14px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      background: rgba(11, 9, 20, 0.8);
+      border: 1px solid rgba(var(--accent-rgb), 0.3);
+      border-radius: 9px;
+      color: #f4f4f5;
+      padding: 9px 13px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.22);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-chip {
+      background: rgba(var(--accent-rgb), 0.1);
+      border: 1px solid rgba(var(--accent-soft-rgb), 0.2);
+      color: #d4d4d8;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .filter-chip:hover { border-color: var(--accent-soft); color: #fff; }
+    .filter-chip.active {
+      background: rgba(var(--accent-rgb), 0.32);
+      border-color: var(--accent-bright);
+      color: var(--accent-text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(var(--accent-soft-rgb), 0.18);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(var(--accent-soft-rgb), 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+    }
+    .card-preview {
+      position: relative;
+      height: 250px;
+      background: radial-gradient(circle at 50% 35%, rgba(var(--accent-rgb), 0.2), rgba(7, 6, 13, 0.85) 75%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(var(--accent-soft-rgb), 0.12);
+    }
+    .card-preview img {
+      max-height: 222px;
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
+      transition: transform 0.22s ease;
+    }
+    .card:hover .card-preview img { transform: scale(1.04); }
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(11, 9, 20, 0.82);
+      border: 1px solid rgba(var(--accent-soft-rgb), 0.35);
+      color: var(--accent-soft);
+    }
+
+    .card-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f5f3ff;
+    }
+    .card-author {
+      font-size: 11.5px;
+      color: #a1a1aa;
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: #d4d4d8;
+      flex: 1;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(var(--accent-rgb), 0.14);
+      color: var(--accent-soft);
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(var(--accent-soft-rgb), 0.12);
+    }
+    .card-actions .btn { flex: 1; }
+
+    .guide {
+      background: var(--surface);
+      border: 1px solid rgba(var(--accent-soft-rgb), 0.18);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 42px;
+    }
+    .guide h2 {
+      font-size: 17px;
+      color: var(--accent-text);
+      margin-bottom: 10px;
+    }
+    .guide ol {
+      padding-left: 20px;
+      color: #d4d4d8;
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .guide code {
+      background: rgba(11, 9, 20, 0.85);
+      border: 1px solid rgba(var(--accent-rgb), 0.28);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+      color: var(--accent-soft);
+    }
+
+    footer {
+      border-top: 1px solid rgba(var(--accent-soft-rgb), 0.14);
+      padding: 22px 0 34px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #71717a;
+    }
+    footer a { color: var(--accent-soft); }
+
+    /* Modal de prévia */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 10, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      background: #120e1f;
+      border: 1px solid rgba(var(--accent-soft-rgb), 0.34);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .modal-thumb {
+      background: rgba(7, 6, 13, 0.78);
+      border: 1px solid rgba(var(--accent-soft-rgb), 0.18);
+      border-radius: 10px;
+      padding: 10px;
+      height: 170px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-thumb img {
+      max-height: 148px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      color: #a1a1aa;
+      border: 1px dashed rgba(var(--accent-rgb), 0.3);
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-dot">A</div>
+        <div class="brand-text">
+          <strong>Aster Skins</strong>
+          <span>Galeria oficial e da comunidade</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/kiobz1x/aster-companion/releases" target="_blank" rel="noopener">Baixar Aster</a>
+        <a class="btn btn-sm" href="https://github.com/kiobz1x/aster-skins/issues/new?template=nova-skin.md&title=%5BNova+Skin%5D+" target="_blank" rel="noopener">Enviar Skin</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-pill">Aster Companion • Skins</div>
+      <h1>Coletânea de Skins da Aster</h1>
+      <p>Baixe skins prontas em <code>720px</code> otimizadas para a Aster Companion ou envie a sua criação para compartilhar com a galera.</p>
+    </section>
+
+    <section class="toolbar">
+      <input id="search-input" class="search-input" type="text" placeholder="Buscar por nome, autor ou tag (ex: natal, walk, anime)..." />
+      <div id="filter-chips" class="filters">
+        <button class="filter-chip active" data-tag="all" type="button">Todas</button>
+        <button class="filter-chip" data-tag="oficial" type="button">Oficiais</button>
+        <button class="filter-chip" data-tag="walk" type="button">Com Walk</button>
+        <button class="filter-chip" data-tag="comunidade" type="button">Comunidade</button>
+      </div>
+    </section>
+
+    <section id="skins-grid" class="grid"></section>
+
+    <section class="guide">
+      <h2>Como instalar uma skin baixada na Aster</h2>
+      <ol>
+        <li>Clique em <strong>Baixar (.zip)</strong> na skin desejada e extraia a pasta.</li>
+        <li>Na Aster Companion, abra <strong>Configurações → Visual → Skins</strong> e clique em <strong>Abrir pasta skins</strong>.</li>
+        <li>Cole a pasta extraída lá dentro (ex.: <code>skins\natalina\</code>).</li>
+        <li>Volte nas Configurações, clique em <strong>Atualizar</strong> e depois em <strong>Usar Skin</strong>!</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Feito para a <a href="https://github.com/kiobz1x/aster-companion" target="_blank" rel="noopener">Aster Companion</a> · Quer compartilhar sua skin? <a href="https://github.com/kiobz1x/aster-skins/issues/new?template=nova-skin.md&title=%5BNova+Skin%5D+" target="_blank" rel="noopener">Envie por aqui</a>.
+    </div>
+  </footer>
+
+  <div id="preview-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <strong id="modal-title" style="font-size:17px;color:#f5f3ff"></strong>
+          <div id="modal-meta" style="font-size:12px;color:#a1a1aa;margin-top:2px"></div>
+        </div>
+        <button id="modal-close" class="btn btn-ghost btn-sm" type="button">Fechar</button>
+      </div>
+      <div id="modal-gallery" class="modal-gallery"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <span id="modal-desc" style="font-size:13px;color:#d4d4d8;flex:1"></span>
+        <a id="modal-download" class="btn" href="#" download>Baixar (.zip)</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const grid = document.getElementById('skins-grid');
+    const searchInput = document.getElementById('search-input');
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const modal = document.getElementById('preview-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMeta = document.getElementById('modal-meta');
+    const modalGallery = document.getElementById('modal-gallery');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalDownload = document.getElementById('modal-download');
+    document.getElementById('modal-close').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    let allSkins = [];
+    let activeTag = 'all';
+
+    function openPreview(skin) {
+      modalTitle.textContent = skin.name;
+      modalMeta.textContent = `por ${skin.author} • ${skin.sprites_count} sprites${skin.has_walk ? ' • Walk 8 frames' : ''} • ${skin.size_mb} MB`;
+      modalDesc.textContent = skin.description;
+      modalDownload.href = skin.download;
+      modalGallery.innerHTML = '';
+      const imgs = (skin.gallery && skin.gallery.length ? skin.gallery : [skin.preview]);
+      imgs.forEach((src) => {
+        const box = document.createElement('div');
+        box.className = 'modal-thumb';
+        box.innerHTML = `<img src="${src}" alt="${skin.name}" loading="lazy" />`;
+        modalGallery.appendChild(box);
+      });
+      modal.classList.add('open');
+    }
+
+    function renderSkins() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = allSkins.filter((s) => {
+        const matchesTag = activeTag === 'all' || (s.tags || []).includes(activeTag);
+        if (!matchesTag) return false;
+        if (!q) return true;
+        const hay = `${s.name} ${s.author} ${s.description} ${(s.tags || []).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      grid.innerHTML = '';
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty-state">Nenhuma skin encontrada para esse filtro. Que tal enviar a primeira?</div>';
+        return;
+      }
+
+      filtered.forEach((skin) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        const tagsHtml = (skin.tags || []).map((t) => `<span class="tag">#${t}</span>`).join('');
+        card.innerHTML = `
+          <div class="card-preview">
+            <span class="card-badge">${skin.sprites_count} sprites • ${skin.size_mb} MB</span>
+            <img src="${skin.preview}" alt="${skin.name}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <div class="card-title">${skin.name}</div>
+              <div class="card-author">por ${skin.author}</div>
+            </div>
+            <div class="card-desc">${skin.description}</div>
+            <div class="tags">${tagsHtml}</div>
+            <div class="card-actions">
+              <button class="btn btn-ghost btn-sm preview-btn" type="button">Ver poses</button>
+              <a class="btn btn-sm" href="${skin.download}" download>Baixar (.zip)</a>
+            </div>
+          </div>
+        `;
+        card.querySelector('.card-preview').addEventListener('click', () => openPreview(skin));
+        card.querySelector('.preview-btn').addEventListener('click', () => openPreview(skin));
+        grid.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener('input', renderSkins);
+    filterChips.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterChips.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTag = btn.dataset.tag;
+        renderSkins();
+      });
+    });
+
+    fetch('catalog.json?v=' + Date.now())
+      .then((r) => r.json())
+      .then((data) => {
+        allSkins = data.skins || [];
+        renderSkins();
+      })
+      .catch(() => {
+        grid.innerHTML = '<div class="empty-state">Erro ao carregar o catálogo de skins.</div>';
+      });
+  </script>
+</body>
+</html>
