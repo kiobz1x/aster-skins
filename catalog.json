@@ -38,6 +38,25 @@
       ],
       "download": "skins/c_c/c_c.zip",
       "added_at": "2026-11-28"
+    },
+    {
+      "id": "lelouch",
+      "name": "Aster Zero (Lelouch)",
+      "author": "Kio",
+      "description": "Aster com o traje imperial do Zero (Code Geass), capa esvoaçante, detalhes dourados, efeito do Geass nas expressões e caminhada completa.",
+      "tags": ["code geass", "anime", "zero", "completa", "walk"],
+      "sprites_count": 20,
+      "has_walk": true,
+      "size_mb": 4.5,
+      "preview": "skins/lelouch/preview.png",
+      "gallery": [
+        "skins/lelouch/preview.png",
+        "skins/lelouch/smug.png",
+        "skins/lelouch/sit.png",
+        "skins/lelouch/music.png"
+      ],
+      "download": "skins/lelouch/lelouch.zip",
+      "added_at": "2026-11-28"
     }
   ]
 }
