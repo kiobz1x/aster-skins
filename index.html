@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none';" />
   <title>aster // skins</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -450,8 +451,8 @@
         </div>
       </div>
       <div class="top-links">
-        <a class="btn btn-flat btn-sm" href="https://github.com/kiobz1x/aster-companion/releases" target="_blank" rel="noopener">baixar aster</a>
-        <a class="btn btn-sm" href="https://github.com/kiobz1x/aster-skins/issues/new?template=nova-skin.md&title=%5BNova+Skin%5D+" target="_blank" rel="noopener">+ enviar skin</a>
+        <a class="btn btn-flat btn-sm" href="https://github.com/kiobz1x/aster-companion/releases" target="_blank" rel="noopener noreferrer">baixar aster</a>
+        <a class="btn btn-sm" href="https://github.com/kiobz1x/aster-skins/issues/new?template=nova-skin.md&title=%5BNova+Skin%5D+" target="_blank" rel="noopener noreferrer">+ enviar skin</a>
       </div>
     </header>
 
@@ -485,7 +486,7 @@
     <footer>
       <span>aster companion • galeria comunitária</span>
       <span>
-        <a href="https://github.com/kiobz1x/aster-companion" target="_blank" rel="noopener">repo principal</a>
+        <a href="https://github.com/kiobz1x/aster-companion" target="_blank" rel="noopener noreferrer">repo principal</a>
       </span>
     </footer>
   </div>
@@ -526,16 +527,38 @@
     let skins = [];
     let currentTag = 'all';
 
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(raw) {
+      const s = String(raw ?? '').trim();
+      if (!s || s.includes('..') || s.startsWith('//')) return '#';
+      if (/^https:\/\//i.test(s)) return s;
+      if (/^[a-z0-9_\-\/\.]+$/i.test(s) && !s.includes(':')) return s;
+      return '#';
+    }
+
     function openModal(s) {
       mTitle.textContent = s.name;
       mMeta.textContent = `@${s.author} // ${s.sprites_count} sprites${s.has_walk ? ' // walk 8f' : ''} // ${s.size_mb} MB`;
       mDesc.textContent = s.description;
-      mDl.href = s.download;
+      mDl.href = safeUrl(s.download);
       mGrid.innerHTML = '';
       (s.gallery?.length ? s.gallery : [s.preview]).forEach((src) => {
+        const cleanSrc = safeUrl(src);
+        if (cleanSrc === '#') return;
         const c = document.createElement('div');
         c.className = 'modal-cell';
-        c.innerHTML = `<img src="${src}" alt="${s.name}" />`;
+        const img = document.createElement('img');
+        img.src = cleanSrc;
+        img.alt = s.name;
+        c.appendChild(img);
         mGrid.appendChild(c);
       });
       modal.classList.add('open');
@@ -560,22 +583,24 @@
       list.forEach((s) => {
         const el = document.createElement('article');
         el.className = 'card';
-        const tags = (s.tags || []).map((t) => `<span class="tag">${t}</span>`).join('');
+        const tags = (s.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
+        const previewSrc = safeUrl(s.preview);
+        const dlSrc = safeUrl(s.download);
         el.innerHTML = `
           <div class="stage">
-            <span class="stamp">${s.sprites_count}f · ${s.size_mb}MB</span>
-            <img src="${s.preview}" alt="${s.name}" loading="lazy" />
+            <span class="stamp">${esc(s.sprites_count)}f · ${esc(s.size_mb)}MB</span>
+            <img src="${esc(previewSrc)}" alt="${esc(s.name)}" loading="lazy" />
           </div>
           <div class="info">
             <div class="info-head">
-              <h2>${s.name}</h2>
-              <span class="author">@${s.author}</span>
+              <h2>${esc(s.name)}</h2>
+              <span class="author">@${esc(s.author)}</span>
             </div>
-            <p class="desc">${s.description}</p>
+            <p class="desc">${esc(s.description)}</p>
             <div class="tag-row">${tags}</div>
             <div class="card-foot">
               <button class="btn btn-flat btn-sm poses-btn" type="button">poses</button>
-              <a class="btn btn-sm" href="${s.download}" download>baixar .zip</a>
+              <a class="btn btn-sm" href="${esc(dlSrc)}" download>baixar .zip</a>
             </div>
           </div>
         `;
