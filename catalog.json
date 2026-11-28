@@ -19,6 +19,25 @@
       ],
       "download": "skins/natalina/natalina.zip",
       "added_at": "2026-11-27"
+    },
+    {
+      "id": "c_c",
+      "name": "Aster C.C.",
+      "author": "Kio",
+      "description": "Aster com o clássico traje branco de amarras da C.C. (Code Geass), com todas as expressões e ciclo completo de caminhada.",
+      "tags": ["code geass", "anime", "completa", "walk"],
+      "sprites_count": 20,
+      "has_walk": true,
+      "size_mb": 5.1,
+      "preview": "skins/c_c/preview.png",
+      "gallery": [
+        "skins/c_c/preview.png",
+        "skins/c_c/smug.png",
+        "skins/c_c/sit.png",
+        "skins/c_c/music.png"
+      ],
+      "download": "skins/c_c/c_c.zip",
+      "added_at": "2026-11-28"
     }
   ]
 }
